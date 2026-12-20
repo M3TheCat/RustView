@@ -1,11 +1,11 @@
 [package]
-name = "rust-explorer"
+name = "rustview"
 version = "1.0.0"
 edition = "2024"
 description = "Datei-Explorer im Stil von Windows 11, geschrieben in Rust"
 
 [[bin]]
-name = "RustExplorer"
+name = "RustView"
 path = "src/main.rs"
 
 [dependencies]

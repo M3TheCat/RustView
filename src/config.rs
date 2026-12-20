@@ -1,4 +1,4 @@
-//! Einstellungen in %APPDATA%\RustExplorer\settings.txt (einfaches key=value-Format).
+//! Einstellungen in %APPDATA%\RustView\settings.txt (einfaches key=value-Format).
 
 use std::path::PathBuf;
 
@@ -41,7 +41,7 @@ pub struct Config {
 
 impl Config {
     fn file() -> Option<PathBuf> {
-        Some(PathBuf::from(std::env::var_os("APPDATA")?).join("RustExplorer").join("settings.txt"))
+        Some(PathBuf::from(std::env::var_os("APPDATA")?).join("RustView").join("settings.txt"))
     }
 
     pub fn load() -> Self {

@@ -388,7 +388,7 @@ mod tests {
         assert!(valid_name("Neuer Ordner"));
         assert!(!valid_name("a:b"));
         assert!(!valid_name("  "));
-        let dir = std::env::temp_dir().join(format!("rustexplorer-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("rustview-test-{}", std::process::id()));
         std::fs::create_dir_all(dir.join("Neuer Ordner")).unwrap();
         assert_eq!(unique_name(&dir, "Neuer Ordner", ""), "Neuer Ordner (2)");
         assert_eq!(unique_name(&dir, "Text", ".txt"), "Text.txt");
@@ -397,7 +397,7 @@ mod tests {
 
     #[test]
     fn natural_sort_folders_first() {
-        let dir = std::env::temp_dir().join(format!("rustexplorer-sort-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("rustview-sort-{}", std::process::id()));
         std::fs::create_dir_all(dir.join("zz")).unwrap();
         for n in ["b10.txt", "b9.txt", "a.txt"] {
             std::fs::write(dir.join(n), "x").unwrap();

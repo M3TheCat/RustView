@@ -17,7 +17,7 @@ fn main() -> eframe::Result {
     let (width, height) = icon.dimensions();
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
-            .with_title("Rust Explorer")
+            .with_title("RustView")
             .with_inner_size([1180.0, 720.0])
             .with_min_inner_size([560.0, 340.0])
             .with_decorations(false)
@@ -30,5 +30,5 @@ fn main() -> eframe::Result {
         dispatch_timers_before_paint: false,
         ..Default::default()
     };
-    eframe::run_native("Rust Explorer", options, Box::new(|cc| Ok(Box::new(app::App::new(cc)))))
+    eframe::run_native("RustView", options, Box::new(|cc| Ok(Box::new(app::App::new(cc)))))
 }

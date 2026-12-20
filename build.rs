@@ -2,8 +2,8 @@ fn main() {
     println!("cargo:rerun-if-changed=assets/logo.ico");
     let mut res = winresource::WindowsResource::new();
     res.set_icon("assets/logo.ico")
-        .set("ProductName", "Rust Explorer")
-        .set("FileDescription", "Rust Explorer")
+        .set("ProductName", "RustView")
+        .set("FileDescription", "RustView")
         .set_manifest(
             r#"<assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
   <dependency><dependentAssembly>

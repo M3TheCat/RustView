@@ -44,7 +44,7 @@ pub fn init_com() {
 
 pub fn init_process() {
     unsafe {
-        let _ = SetCurrentProcessExplicitAppUserModelID(w!("RustExplorer.Dateimanager"));
+        let _ = SetCurrentProcessExplicitAppUserModelID(w!("RustView.Dateimanager"));
         // Dunkle Win32-Menüs (uxtheme-Ordinal 135, SetPreferredAppMode). Nicht dokumentiert,
         // fehlt die Funktion, bleiben die Menüs einfach hell.
         if let Ok(ux) = LoadLibraryW(w!("uxtheme.dll"))
@@ -612,13 +612,13 @@ impl ShellThread {
             let class = WNDCLASSW {
                 lpfnWndProc: Some(menu_wndproc),
                 hInstance: inst,
-                lpszClassName: w!("RustExplorerShell"),
+                lpszClassName: w!("RustViewShell"),
                 ..Default::default()
             };
             RegisterClassW(&class);
             let hwnd = CreateWindowExW(
                 WS_EX_TOOLWINDOW,
-                w!("RustExplorerShell"),
+                w!("RustViewShell"),
                 w!(""),
                 WS_POPUP,
                 0,
